@@ -287,6 +287,11 @@ ML_REBOOT_OBJ = $(BUILD_DIR)/reboot.o \
     $(BUILD_DIR)/strcmp.o \
     $(BUILD_DIR)/gcc-libgcc.a \
     $(BUILD_DIR)/cache.o
+# EOS R5 and R6: on another firmware start Canon's instead of stopping
+ifeq ($(START_CANON_ON_OTHER_FIRMWARE),y)
+    ML_REBOOT_OBJ += $(BUILD_DIR)/canon_start.o
+    CFLAGS += -DCONFIG_START_CANON_ON_OTHER_FIRMWARE
+endif
 # footer.o must be the last object linked in autoexec.bin,
 # or xor_chk can fail due to unexpected global objects
 # being placed later than footer_magic

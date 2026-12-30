@@ -27,6 +27,9 @@
 #include "dryos.h"
 #include "fw-signature.h"
 #include "disp_direct.h"
+#ifdef CONFIG_START_CANON_ON_OTHER_FIRMWARE
+#include "canon_start.h"
+#endif
 #include <string.h>
 #include <qemu-util.h>
 
@@ -285,6 +288,9 @@ cstart( void )
         qprint("[boot] firmware signature: "); qprintn(s); qprint("\n");
         qprint("                 expected: "); qprintn(expected_signature); qprint("\n");
         qprint("            computed from: "); qprintn(SIG_START); qprint("\n");
+#ifdef CONFIG_START_CANON_ON_OTHER_FIRMWARE
+        canon_start_run(); // comes back only when one of its checks fails
+#endif
         fail();
     }
 

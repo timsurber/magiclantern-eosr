@@ -48,6 +48,9 @@ The script calls Canon's `EnableBootDisk()`, which writes one word to flash. Wit
 
 If the camera stays dark for more than 20 seconds: battery out, card out, battery in.
 
+On another firmware than 2.2.1 the camera should start without Magic Lantern. If the checks for that fail, it stays dark: battery out,
+card out, battery in.
+
 ## Updating
 
 Replace `autoexec.bin` **and** the folder `ML` from the same zip; `ML/SETTINGS` can stay. Modules are linked with the symbol file in
